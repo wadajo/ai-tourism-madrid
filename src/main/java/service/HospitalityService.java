@@ -4,8 +4,9 @@ import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import io.quarkiverse.langchain4j.RegisterAiService;
 import jakarta.enterprise.context.ApplicationScoped;
+import tools.HospitalityTools;
 
-@RegisterAiService
+@RegisterAiService(tools = HospitalityTools.class)
 @SystemMessage("You are a helpful assistant to find tourist lodgings in the Community of Madrid")
 @ApplicationScoped
 public interface HospitalityService {
@@ -15,6 +16,5 @@ public interface HospitalityService {
         Return the results in JSON format with non-null values only.
         As the first line of the response, please include a summary with the count of lodgings found and the current date.
         """)
-    //@ToolBox(HospitalityTools.class)
     String searchHospitalityOptionsInMadrid(String search);
 }
