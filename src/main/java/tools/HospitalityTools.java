@@ -14,7 +14,7 @@ public class HospitalityTools {
     @Inject
     HospitalityClient hospitalityClient;
 
-    @Tool
+    @Tool("This method returns the full list of hospitality options in all the cities of the Community of Madrid")
     public List<AlojamientoTuristicoRawDto> findAllHospitalityOptionsInMadrid() {
         return hospitalityClient.findAllLodgings();
     }
