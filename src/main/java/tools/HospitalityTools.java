@@ -2,6 +2,7 @@ package tools;
 
 import client.HospitalityClient;
 import client.dto.AlojamientoTuristicoRawDto;
+import client.dto.enums.TipoAlojamiento;
 import dev.langchain4j.agent.tool.P;
 import dev.langchain4j.agent.tool.Tool;
 import io.quarkus.logging.Log;
@@ -17,9 +18,10 @@ public class HospitalityTools {
     @Inject
     HospitalityClient hospitalityClient;
 
-    @Tool("This method returns a list of hospitality options in the Community of Madrid, optionally filtered by type (e.g.=HOTEL).")
-    public List<AlojamientoTuristicoRawDto> findAllHospitalityOptionsInMadrid(@P(value = "Type of lodging (e.g.=HOTEL)", required = false) @Nullable String type) {
-        Log.info("Calling HospitalityTools findAllHospitalityOptionsInMadrid");
-        return hospitalityClient.findAllLodgings(type);
+    @Tool(value = "This method returns a list of tourist lodgings in the Community of Madrid, optionally filtered by type (e.g.=HOTEL).",
+    name = "findLodgingsUsingOfficialSite")
+    public List<AlojamientoTuristicoRawDto> findLodgingsUsingOfficialSite(@P(value = "Type of lodging (e.g.=HOTEL)", required = false) @Nullable TipoAlojamiento type) {
+        Log.info("Calling HospitalityTools findLodgingsUsingOfficialSite");
+        return hospitalityClient.findAllTouristLodgings(type);
     }
 }

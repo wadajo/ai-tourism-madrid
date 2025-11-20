@@ -16,7 +16,7 @@ public class HospitalityApi {
     @GET
     @Path("/search")
     @Blocking
-    public String searchHospitalityOptions(@QueryParam("text") String text) {
-        return service.searchTouristLodgingsInMadrid(text);
+    public String searchTouristLodgings(@QueryParam("text") String searchText) {
+        return service.searchTouristLodgingsInMadrid(searchText);
     }
 }

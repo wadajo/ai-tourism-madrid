@@ -1,6 +1,7 @@
 package client;
 
 import client.dto.AlojamientoTuristicoRawDto;
+import client.dto.enums.TipoAlojamiento;
 import io.smallrye.graphql.client.typesafe.api.GraphQLClientApi;
 import org.eclipse.microprofile.graphql.Name;
 import org.eclipse.microprofile.graphql.Query;
@@ -12,6 +13,6 @@ import java.util.List;
 public interface HospitalityClient {
 
     @Query("alojamientosTuristicos")
-    List<AlojamientoTuristicoRawDto> findAllLodgings(@Nullable @Name("tipo") String type);
+    List<AlojamientoTuristicoRawDto> findAllTouristLodgings(@Nullable @Name("tipo") TipoAlojamiento type);
 
 }
