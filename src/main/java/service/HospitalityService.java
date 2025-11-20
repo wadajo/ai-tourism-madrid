@@ -5,7 +5,7 @@ import dev.langchain4j.service.UserMessage;
 import io.quarkiverse.langchain4j.RegisterAiService;
 import tools.HospitalityTools;
 
-@RegisterAiService(tools = {HospitalityTools.class, ExtractorAiService.class})
+@RegisterAiService(tools = HospitalityTools.class)
 @SystemMessage("""
     You are a helpful assistant to find tourist lodgings in the Community of Madrid
     Return the results in JSON format with non-null values only.
