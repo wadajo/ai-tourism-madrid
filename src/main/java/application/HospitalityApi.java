@@ -1,5 +1,6 @@
 package application;
 
+import io.smallrye.common.annotation.Blocking;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -14,7 +15,8 @@ public class HospitalityApi {
 
     @GET
     @Path("/search")
+    @Blocking
     public String searchHospitalityOptions(@QueryParam("text") String text) {
-        return service.searchHospitalityOptionsInMadrid(text);
+        return service.searchTouristLodgingsInMadrid(text);
     }
 }
